@@ -3,6 +3,7 @@ import api from "../api/api";
 
 const MyRentals = () => {
   const [rentals, setRentals] = useState([]);
+  const [comments, setComments] = useState({}); // ✅ comments state
 
   useEffect(() => {
     const fetchRentals = async () => {
@@ -16,22 +17,22 @@ const MyRentals = () => {
     fetchRentals();
   }, []);
 
+  // ✅ Handle comment change
+  const handleCommentChange = (rentalId, value) => {
+    setComments({ ...comments, [rentalId]: value });
+  };
+
   if (rentals.length === 0)
     return <p style={{ padding: "40px", color: "#fff" }}>No rentals yet 📖</p>;
 
   return (
     <div style={styles.page}>
-      {/* Overlay for readability */}
       <div style={styles.overlay}>
         <h2 style={styles.heading}>📚 My Rentals</h2>
+
         <div style={styles.grid}>
           {rentals.map((r) => (
-            <div
-              key={r._id}
-              style={styles.card}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-            >
+            <div key={r._id} style={styles.card}>
               <img
                 src={
                   r.book?.image ||
@@ -39,20 +40,36 @@ const MyRentals = () => {
                 }
                 alt={r.book?.title}
                 style={styles.image}
-                onError={(e) => {
-                  e.target.src =
-                    "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400";
-                }}
               />
+
               <div style={styles.info}>
                 <h3 style={styles.title}>{r.book?.title}</h3>
                 <p style={styles.author}>{r.book?.author}</p>
-                <p>Status: {r.status}</p>
-                <p>Rented: {new Date(r.createdAt).toLocaleDateString()}</p>
+
+                <p>Status: <b>{r.status}</b></p>
+                <p>Requested: {new Date(r.createdAt).toLocaleDateString()}</p>
                 <p>
-                  Return:{" "}
-                  {r.returnDate ? new Date(r.returnDate).toLocaleDateString() : "-"}
+                  Returned:{" "}
+                  {r.returnDate
+                    ? new Date(r.returnDate).toLocaleDateString()
+                    : "-"}
                 </p>
+
+                {/* 💬 SIMPLE COMMENT SECTION */}
+                <div style={{ marginTop: "10px" }}>
+                  <textarea
+                    placeholder="Add a comment..."
+                    value={comments[r._id] || ""}
+                    onChange={(e) =>
+                      handleCommentChange(r._id, e.target.value)
+                    }
+                    style={styles.commentBox}
+                  />
+
+                  {comments[r._id] && (
+                    <p style={styles.commentSaved}>💬 Comment saved</p>
+                  )}
+                </div>
               </div>
             </div>
           ))}
@@ -61,6 +78,8 @@ const MyRentals = () => {
     </div>
   );
 };
+
+/* ================= STYLES ================= */
 
 const styles = {
   page: {
@@ -71,12 +90,10 @@ const styles = {
     backgroundPosition: "center",
     backgroundAttachment: "fixed",
     fontFamily: "'Poppins', sans-serif",
-    position: "relative",
-    overflow: "hidden",
   },
   overlay: {
     minHeight: "100vh",
-    background: "rgba(0,0,0,0.65)", // semi-transparent dark overlay
+    background: "rgba(0,0,0,0.65)",
     padding: "40px 24px",
   },
   heading: {
@@ -92,21 +109,18 @@ const styles = {
     gap: "25px",
   },
   card: {
-    background: "rgba(255,255,255,0.1)", // glassy effect
+    background: "rgba(255,255,255,0.1)",
     borderRadius: "15px",
     overflow: "hidden",
     boxShadow: "0 18px 40px rgba(0,0,0,0.25)",
-    transition: "transform 0.3s ease, box-shadow 0.3s ease",
-    cursor: "pointer",
     textAlign: "center",
-    backdropFilter: "blur(8px)",
     color: "#fff",
+    backdropFilter: "blur(8px)",
   },
   image: {
     width: "100%",
     height: "300px",
     objectFit: "cover",
-    borderRadius: "15px 15px 0 0",
   },
   info: {
     padding: "14px",
@@ -115,13 +129,29 @@ const styles = {
     fontSize: "16px",
     fontWeight: "600",
     color: "#FFD580",
-    marginBottom: "4px",
   },
   author: {
     fontSize: "13px",
     color: "#fff3e0",
     marginBottom: "6px",
   },
+  commentBox: {
+    width: "100%",
+    minHeight: "60px",
+    padding: "6px",
+    borderRadius: "6px",
+    border: "none",
+    outline: "none",
+    fontSize: "13px",
+    resize: "none",
+  },
+  commentSaved: {
+    fontSize: "12px",
+    marginTop: "5px",
+    color: "#FFD580",
+  },
 };
 
 export default MyRentals;
+
+

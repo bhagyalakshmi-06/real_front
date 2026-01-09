@@ -22,11 +22,9 @@ const Login = () => {
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("role", res.data.role);
 
-      if (res.data.role === "admin") {
-        navigate("/admin/dashboard");
-      } else {
-        navigate("/home");
-      }
+      res.data.role === "admin"
+        ? navigate("/admin/dashboard")
+        : navigate("/home");
     } catch (err) {
       setError(err.response?.data?.message || "Login failed. Check credentials.");
     }
@@ -34,12 +32,10 @@ const Login = () => {
 
   return (
     <div style={styles.page}>
-      {/* Overlay */}
       <div style={styles.overlay}></div>
 
-      {/* Login Card */}
       <div style={styles.container}>
-        <h2 style={styles.title}>Welcome Back 👋</h2>
+        <h2 style={styles.title}>Welcome Back 📚</h2>
 
         {error && <p style={styles.error}>{error}</p>}
 
@@ -67,7 +63,6 @@ const Login = () => {
           </button>
         </form>
 
-        {/* ✅ SIGNUP LINK (NOW VISIBLE) */}
         <p style={styles.signupText}>
           Don’t have an account?{" "}
           <Link to="/register" style={styles.signupLink}>
@@ -79,75 +74,91 @@ const Login = () => {
   );
 };
 
-/* ================= STYLES ================= */
+/* ================= DARK VINTAGE STYLES ================= */
 
 const styles = {
   page: {
     minHeight: "100vh",
     backgroundImage:
-      "url('https://images.unsplash.com/photo-1512820790803-83ca734da794')",
+      "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     position: "relative",
-    fontFamily: "sans-serif",
+    fontFamily: "'Georgia', serif",
   },
+
   overlay: {
     position: "absolute",
     inset: 0,
-    backgroundColor: "rgba(0,0,0,0.6)",
+    backgroundColor: "rgba(50, 34, 22, 0.75)", // warm brown overlay
   },
+
   container: {
     position: "relative",
-    backgroundColor: "#ffffff",
-    padding: "30px",
+    backgroundColor: "#2f241c",
+    padding: "32px",
     width: "100%",
-    maxWidth: "400px",
-    borderRadius: "12px",
-    boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
+    maxWidth: "420px",
+    borderRadius: "14px",
+    boxShadow: "0 25px 50px rgba(20,10,5,0.6)",
     zIndex: 1,
+    border: "1px solid #5c4432",
   },
+
   title: {
     textAlign: "center",
-    marginBottom: "20px",
-    fontSize: "24px",
+    marginBottom: "22px",
+    fontSize: "26px",
+    color: "#f3e8d6",
+    letterSpacing: "1px",
   },
+
   form: {
     display: "flex",
     flexDirection: "column",
   },
+
   input: {
-    marginBottom: "12px",
+    marginBottom: "14px",
     padding: "12px",
-    fontSize: "16px",
-    borderRadius: "6px",
-    border: "1px solid #ccc",
+    fontSize: "15px",
+    borderRadius: "8px",
+    border: "1px solid #6b4f3a",
+    backgroundColor: "#3b2c22",
+    color: "#f5e6d3",
+    outline: "none",
   },
+
   btn: {
     padding: "12px",
-    backgroundColor: "#2563eb",
-    color: "#fff",
+    backgroundColor: "#8b5a2b",
+    color: "#fff7ed",
     border: "none",
     cursor: "pointer",
     fontSize: "16px",
-    borderRadius: "6px",
+    borderRadius: "8px",
     fontWeight: "600",
+    letterSpacing: "0.5px",
   },
+
   error: {
-    color: "red",
-    marginBottom: "10px",
+    color: "#f5b7b1",
+    marginBottom: "12px",
     textAlign: "center",
   },
+
   signupText: {
-    marginTop: "16px",
+    marginTop: "18px",
     textAlign: "center",
     fontSize: "14px",
-    color: "#555",
+    color: "#d6c2a8",
   },
+
   signupLink: {
-    color: "#2563eb",
+    color: "#d4a373",
     fontWeight: "600",
     textDecoration: "none",
   },

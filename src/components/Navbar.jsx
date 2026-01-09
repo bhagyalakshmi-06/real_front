@@ -12,7 +12,7 @@ const Navbar = () => {
   return (
     <nav style={styles.nav}>
       <div style={styles.left}>
-        <span style={styles.logo}>📚 MyLibrary</span>
+        <span style={styles.logo}>📚 Library</span>
       </div>
 
       <div style={styles.links}>
